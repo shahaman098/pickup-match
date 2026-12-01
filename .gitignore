@@ -1,0 +1,5 @@
+/.hackforge/
+/command-centre/
+__pycache__/
+*.py[cod]
+.DS_Store

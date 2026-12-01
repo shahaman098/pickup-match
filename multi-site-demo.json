@@ -1,0 +1,294 @@
+{
+  "offers": [
+    {
+      "id": "site-01-bread-flex",
+      "zone": "north",
+      "category": "site-01-ambient",
+      "quantity": 8,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T10:35:00+00:00"
+    },
+    {
+      "id": "site-01-market-produce",
+      "zone": "north",
+      "category": "site-01-produce",
+      "quantity": 10,
+      "collection_minutes": 20,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:00:00+00:00"
+    },
+    {
+      "id": "site-01-orchard-produce",
+      "zone": "north",
+      "category": "site-01-produce",
+      "quantity": 4,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:10:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    },
+    {
+      "id": "site-02-bread-flex",
+      "zone": "north",
+      "category": "site-02-ambient",
+      "quantity": 8,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T10:35:00+00:00"
+    },
+    {
+      "id": "site-02-market-produce",
+      "zone": "north",
+      "category": "site-02-produce",
+      "quantity": 10,
+      "collection_minutes": 20,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:00:00+00:00"
+    },
+    {
+      "id": "site-02-orchard-produce",
+      "zone": "north",
+      "category": "site-02-produce",
+      "quantity": 4,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:10:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    },
+    {
+      "id": "site-03-bread-flex",
+      "zone": "north",
+      "category": "site-03-ambient",
+      "quantity": 8,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T10:35:00+00:00"
+    },
+    {
+      "id": "site-03-market-produce",
+      "zone": "north",
+      "category": "site-03-produce",
+      "quantity": 10,
+      "collection_minutes": 20,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:00:00+00:00"
+    },
+    {
+      "id": "site-03-orchard-produce",
+      "zone": "north",
+      "category": "site-03-produce",
+      "quantity": 4,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:10:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    },
+    {
+      "id": "site-04-bread-flex",
+      "zone": "north",
+      "category": "site-04-ambient",
+      "quantity": 8,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T10:35:00+00:00"
+    },
+    {
+      "id": "site-04-market-produce",
+      "zone": "north",
+      "category": "site-04-produce",
+      "quantity": 10,
+      "collection_minutes": 20,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:00:00+00:00"
+    },
+    {
+      "id": "site-04-orchard-produce",
+      "zone": "north",
+      "category": "site-04-produce",
+      "quantity": 4,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:10:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    },
+    {
+      "id": "site-05-bread-flex",
+      "zone": "north",
+      "category": "site-05-ambient",
+      "quantity": 8,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T10:35:00+00:00"
+    },
+    {
+      "id": "site-05-market-produce",
+      "zone": "north",
+      "category": "site-05-produce",
+      "quantity": 10,
+      "collection_minutes": 20,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:00:00+00:00"
+    },
+    {
+      "id": "site-05-orchard-produce",
+      "zone": "north",
+      "category": "site-05-produce",
+      "quantity": 4,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:10:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    },
+    {
+      "id": "site-06-bread-flex",
+      "zone": "north",
+      "category": "site-06-ambient",
+      "quantity": 8,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T10:35:00+00:00"
+    },
+    {
+      "id": "site-06-market-produce",
+      "zone": "north",
+      "category": "site-06-produce",
+      "quantity": 10,
+      "collection_minutes": 20,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:00:00+00:00"
+    },
+    {
+      "id": "site-06-orchard-produce",
+      "zone": "north",
+      "category": "site-06-produce",
+      "quantity": 4,
+      "collection_minutes": 15,
+      "opens_at": "2026-11-27T10:10:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    }
+  ],
+  "sites": [
+    {
+      "id": "site-01-pantry",
+      "zone": "north",
+      "categories": [
+        "site-01-ambient",
+        "site-01-produce"
+      ],
+      "capacity": 14,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:30:00+00:00"
+    },
+    {
+      "id": "site-01-community-centre",
+      "zone": "north",
+      "categories": [
+        "site-01-ambient"
+      ],
+      "capacity": 10,
+      "opens_at": "2026-11-27T10:15:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    },
+    {
+      "id": "site-02-pantry",
+      "zone": "north",
+      "categories": [
+        "site-02-ambient",
+        "site-02-produce"
+      ],
+      "capacity": 14,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:30:00+00:00"
+    },
+    {
+      "id": "site-02-community-centre",
+      "zone": "north",
+      "categories": [
+        "site-02-ambient"
+      ],
+      "capacity": 10,
+      "opens_at": "2026-11-27T10:15:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    },
+    {
+      "id": "site-03-pantry",
+      "zone": "north",
+      "categories": [
+        "site-03-ambient",
+        "site-03-produce"
+      ],
+      "capacity": 14,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:30:00+00:00"
+    },
+    {
+      "id": "site-03-community-centre",
+      "zone": "north",
+      "categories": [
+        "site-03-ambient"
+      ],
+      "capacity": 10,
+      "opens_at": "2026-11-27T10:15:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    },
+    {
+      "id": "site-04-pantry",
+      "zone": "north",
+      "categories": [
+        "site-04-ambient",
+        "site-04-produce"
+      ],
+      "capacity": 14,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:30:00+00:00"
+    },
+    {
+      "id": "site-04-community-centre",
+      "zone": "north",
+      "categories": [
+        "site-04-ambient"
+      ],
+      "capacity": 10,
+      "opens_at": "2026-11-27T10:15:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    },
+    {
+      "id": "site-05-pantry",
+      "zone": "north",
+      "categories": [
+        "site-05-ambient",
+        "site-05-produce"
+      ],
+      "capacity": 14,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:30:00+00:00"
+    },
+    {
+      "id": "site-05-community-centre",
+      "zone": "north",
+      "categories": [
+        "site-05-ambient"
+      ],
+      "capacity": 10,
+      "opens_at": "2026-11-27T10:15:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    },
+    {
+      "id": "site-06-pantry",
+      "zone": "north",
+      "categories": [
+        "site-06-ambient",
+        "site-06-produce"
+      ],
+      "capacity": 14,
+      "opens_at": "2026-11-27T10:00:00+00:00",
+      "closes_at": "2026-11-27T11:30:00+00:00"
+    },
+    {
+      "id": "site-06-community-centre",
+      "zone": "north",
+      "categories": [
+        "site-06-ambient"
+      ],
+      "capacity": 10,
+      "opens_at": "2026-11-27T10:15:00+00:00",
+      "closes_at": "2026-11-27T11:15:00+00:00"
+    }
+  ]
+}

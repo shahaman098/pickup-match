@@ -1,0 +1,13 @@
+{
+  "offers": [
+    {"id": "bakery-1", "zone": "north", "category": "ambient", "quantity": 10, "collection_minutes": 15, "opens_at": "2026-11-27T10:00:00+00:00", "closes_at": "2026-11-27T11:00:00+00:00"},
+    {"id": "market-1", "zone": "north", "category": "produce", "quantity": 12, "collection_minutes": 20, "opens_at": "2026-11-27T10:30:00+00:00", "closes_at": "2026-11-27T12:00:00+00:00"},
+    {"id": "bakery-2", "zone": "north", "category": "ambient", "quantity": 11, "collection_minutes": 15, "opens_at": "2026-11-27T10:00:00+00:00", "closes_at": "2026-11-27T13:00:00+00:00"},
+    {"id": "market-2", "zone": "north", "category": "produce", "quantity": 2, "collection_minutes": 15, "opens_at": "2026-11-27T08:00:00+00:00", "closes_at": "2026-11-27T09:00:00+00:00"},
+    {"id": "grocer-1", "zone": "west", "category": "produce", "quantity": 4, "collection_minutes": 15, "opens_at": "2026-11-27T10:00:00+00:00", "closes_at": "2026-11-27T11:30:00+00:00"}
+  ],
+  "sites": [
+    {"id": "community-centre", "zone": "north", "categories": ["ambient"], "capacity": 20, "opens_at": "2026-11-27T10:45:00+00:00", "closes_at": "2026-11-27T12:15:00+00:00"},
+    {"id": "pantry", "zone": "north", "categories": ["produce"], "capacity": 15, "opens_at": "2026-11-27T11:00:00+00:00", "closes_at": "2026-11-27T12:30:00+00:00"}
+  ]
+}
