@@ -20,7 +20,7 @@ let source;
 let generation = 0;
 let downloadUrl;
 let openPlan;
-let closedSite = "";
+let displayedResult;
 
 function element(tag, content, className) {
   const node = document.createElement(tag);
@@ -50,11 +50,17 @@ function selectSource(selected) {
 
 function clearPlan() {
   openPlan = undefined;
-  closedSite = "";
+  displayedResult = undefined;
   $("results").hidden = true;
+  clearDownload();
+}
+
+function clearDownload() {
+  const link = $("download");
+  link.hidden = true;
+  link.removeAttribute("href");
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
   downloadUrl = undefined;
-  $("download").removeAttribute("href");
 }
 
 function displayLabel(identifier) {
@@ -163,8 +169,7 @@ function assignmentText(match, window, sharedDate) {
   return `${displayLabel(match.site_id)} · ${slotText(...window, sharedDate)}`;
 }
 
-function renderChanges(before, after) {
-  const changes = changedAssignments(before, after);
+function renderChanges(changes) {
   const container = $("plan-changes");
   if (!changes.length) {
     container.replaceChildren(element("p", "No handoff changes.", "comparison-detail"));
@@ -196,13 +201,13 @@ function renderChanges(before, after) {
   }
 }
 
-function renderComparison(result) {
-  const reference = closedSite ? openPlan.result : result.first_fit;
+function renderComparison(reference, result, changes) {
+  const closedSite = result.closed_site;
   const delta = result.plan.matched_quantity - reference.plan.matched_quantity;
   const change = delta ? `${delta > 0 ? "+" : "−"}${Math.abs(delta)} units` : "Same units";
   $("comparison-title").textContent = closedSite ? "Site closure scenario" : "What changed";
   $("comparison-note").textContent = closedSite
-    ? `${displayLabel(closedSite)} is closed in this simulation. Times in UTC.`
+    ? `${displayLabel(closedSite.id)} is closed in this simulation. Times in UTC.`
     : "First fit handles offers in deadline order, using the earliest feasible slot. Times in UTC.";
   const badge = element("strong", change, delta < 0 ? "plan-delta loss" : "plan-delta");
   $("comparison-summary").replaceChildren(
@@ -210,26 +215,48 @@ function renderComparison(result) {
     comparisonTotal(closedSite ? "After closure" : "Search result", result.plan),
     badge,
   );
-  renderChanges(reference, result);
+  renderChanges(changes);
+}
+
+function renderDownload(reference, result, changes) {
+  const { closed_site: closedSite, plan } = result;
+  const payload = closedSite ? {
+    schema_version: 1,
+    closed_site: closedSite,
+    all_sites_open: reference.plan,
+    plan,
+    matched_quantity_delta: plan.matched_quantity - reference.plan.matched_quantity,
+    matched_offers_delta: plan.matches.length - reference.plan.matches.length,
+    changed_handoffs: changes.map(({ id, first, next }) => ({
+      offer_id: id, before: first ?? null, after: next ?? null,
+    })),
+  } : plan;
+
+  clearDownload();
+  downloadUrl = URL.createObjectURL(new Blob([`${JSON.stringify(payload, null, 2)}\n`], { type: "application/json" }));
+  const link = $("download");
+  link.href = downloadUrl;
+  link.download = closedSite ? "pickup-match-scenario-plan.json" : "pickup-match-plan.json";
+  link.textContent = closedSite ? "Download scenario" : "Download plan";
+  link.hidden = false;
 }
 
 function renderPlan(result) {
-  const { plan, sites, utc_windows: windows } = result;
+  const { closed_site: closedSite, plan, sites, utc_windows: windows } = result;
+  const reference = closedSite ? openPlan.result : result.first_fit;
+  const changes = changedAssignments(reference, result);
   $("matched-units").textContent = plan.matched_quantity;
   $("scheduled-offers").textContent = plan.matches.length;
   $("review-count").textContent = plan.unmatched.length;
-  renderComparison(result);
+  renderComparison(reference, result, changes);
   renderSchedule(plan, sites, windows);
   renderReview(plan.unmatched, plan.matches.length);
   const note = plan.optimal
     ? "Proposed plan. Confirm handoffs before dispatch."
     : "Search limit reached. Review this feasible plan before dispatch.";
   $("confirmation-note").textContent = closedSite ? `Simulated closure. ${note}` : note;
-  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-  downloadUrl = URL.createObjectURL(new Blob([`${JSON.stringify(plan, null, 2)}\n`], { type: "application/json" }));
-  $("download").href = downloadUrl;
-  $("download").download = closedSite ? "pickup-match-scenario-plan.json" : "pickup-match-plan.json";
-  $("download").textContent = closedSite ? "Download scenario" : "Download plan";
+  renderDownload(reference, result, changes);
+  displayedResult = result;
   $("results").hidden = false;
 }
 
@@ -262,23 +289,23 @@ async function simulateClosure() {
   if (!base) return;
   const current = ++generation;
   if (!selectedSite) {
-    closedSite = "";
     renderPlan(base.result);
     setStatus("");
     return;
   }
+  clearDownload();
   selector.disabled = true;
   $("build").disabled = true;
   setStatus(`Checking what happens if ${displayLabel(selectedSite)} closes…`);
   try {
     const result = await requestPlan(base.input, selectedSite);
     if (current !== generation) return;
-    closedSite = selectedSite;
     renderPlan(result);
     setStatus("");
   } catch (error) {
     if (current !== generation) return;
-    selector.value = closedSite;
+    selector.value = displayedResult.closed_site?.id ?? "";
+    renderPlan(displayedResult);
     setStatus(`Could not simulate the closure. ${error.message}`, true);
   } finally {
     if (current === generation) {

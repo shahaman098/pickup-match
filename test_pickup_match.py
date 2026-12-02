@@ -7,6 +7,7 @@ import random
 from threading import Thread
 import unittest
 from urllib.error import HTTPError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from pickup_match import Offer, Site, Window, match_offers, offer, read_rows, site
@@ -126,29 +127,38 @@ class MatchTests(unittest.TestCase):
             thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
             thread.start()
             try:
-                def request_plan(query=""):
+                def request_plan(closed_site=None, payload=fixture):
+                    query = "?" + urlencode({"closed_site": closed_site}) if closed_site is not None else ""
                     url = f"http://127.0.0.1:{server.server_port}/plan{query}"
-                    request = Request(url, data=fixture, headers={"Content-Type": "application/json"})
+                    request = Request(url, data=payload, headers={"Content-Type": "application/json"})
                     with urlopen(request, timeout=3) as response:
                         return json.load(response)
 
                 base = request_plan()
-                removed = request_plan("?closed_site=community-centre")
+                removed = request_plan("community-centre")
                 self.assertEqual(request_plan(), base)
+                only_site = {**data["sites"][0], "id": "Küche + Pantry & Co."}
+                single_site = json.dumps({**data, "sites": [only_site]}).encode("utf-8")
+                all_closed = request_plan(only_site["id"], single_site)
                 with self.assertRaises(HTTPError) as error:
-                    request_plan("?closed_site=missing")
+                    request_plan("missing")
                 with error.exception as response:
                     self.assertEqual(response.code, 400)
             finally:
                 server.shutdown()
                 thread.join()
         self.assertEqual(base["plan"], match_offers(offers, sites))
+        self.assertNotIn("closed_site", base)
         self.assertEqual(base["first_fit"]["plan"]["matched_quantity"], 12)
         self.assert_feasible(base["first_fit"]["plan"], offers, sites)
         self.assertEqual(removed["plan"]["matched_quantity"], 14)
+        self.assertEqual(removed["closed_site"], {"id": "community-centre", "capacity": 10})
         self.assertEqual([item["offer_id"] for item in removed["plan"]["unmatched"]], ["bread-flex"])
         self.assertNotIn("community-centre", removed["plan"]["remaining_site_capacity"])
         self.assert_feasible(removed["plan"], offers, [item for item in sites if item.id != "community-centre"])
+        self.assertEqual(all_closed["closed_site"], {"id": only_site["id"], "capacity": only_site["capacity"]})
+        self.assertEqual(all_closed["sites"], [])
+        self.assertEqual(all_closed["plan"], match_offers(offers, []))
 
     def test_independent_sites_allow_exact_planning_above_zone_offer_limit(self):
         data = json.loads(Path(__file__).with_name("multi-site-demo.json").read_text())
