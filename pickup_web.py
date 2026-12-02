@@ -66,12 +66,13 @@ class PickupHandler(BaseHTTPRequestHandler):
                 return
             data = json.loads(self.rfile.read(length).decode("utf-8"))
             offers, sites = read_plan_inputs(data)
-            closed_site = parse_qs(query).get("closed_site", [""])[0]
-            if closed_site:
-                available_sites = [site for site in sites if site.id != closed_site]
-                if len(available_sites) == len(sites):
+            closed_site_id = parse_qs(query).get("closed_site", [""])[0]
+            closed_site = None
+            if closed_site_id:
+                closed_site = next((site for site in sites if site.id == closed_site_id), None)
+                if closed_site is None:
                     raise ValueError("The selected receiving site is not in this input.")
-                sites = available_sites
+                sites = [site for site in sites if site.id != closed_site_id]
             report = match_offers(offers, sites)
             baseline = match_offers(offers, sites, state_limit=0)
             windows = utc_windows(report)
@@ -79,12 +80,15 @@ class PickupHandler(BaseHTTPRequestHandler):
         except (ValueError, TypeError, KeyError, OverflowError, RecursionError) as error:
             self.send_json(400, {"error": str(error)})
             return
-        self.send_json(200, {
+        result = {
             "plan": report,
             "sites": [{"id": site.id, "capacity": site.capacity} for site in sites],
             "utc_windows": windows,
             "first_fit": {"plan": baseline, "utc_windows": baseline_windows},
-        })
+        }
+        if closed_site is not None:
+            result["closed_site"] = {"id": closed_site.id, "capacity": closed_site.capacity}
+        self.send_json(200, result)
 
 
 def utc_windows(plan):
